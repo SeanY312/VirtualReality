@@ -17,6 +17,9 @@ window.addEventListener("DOMContentLoaded",function() {
   balloon1.y = 5
   balloon1.dy = -0.05;
   /* Challenge 2: Make balloon1 fall when the user clicks on the balloon. Hint: Set a "flag" to true when the user clicks on balloon1 */
+  balloon1.addEventListener("mouseclick", function(){
+    balloon1.fall = true;
+  })
   
   surpriseBox = document.getElementById("surpriseBox"); //white box with red balloon
   /* Challenge 4: Make the red balloon "fly" up when you click on the surprise box.  
@@ -38,6 +41,8 @@ function loop(){
   }
   if(balloon1.fall){
     //Challenge 3: Add the animation to make the balloon fall.  Hint: Look at the HTML to find out the original x and z coordinates.
+    balloon1.y += balloon1.dy;
+    balloon1.setAttribute("position", {x: -2, y:balloon1.y, z:0});
     
   }
   //Challenge 5: Add a decision that checks for the flag on balloon2.  If the flag is true, make balloon2 fly up. Hint: Look at the HTML to find out the original x and z coordinates.
